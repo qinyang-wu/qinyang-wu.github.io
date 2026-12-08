@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qinyang Wu · AR & HCI</title>
+<meta name="description" content="Qinyang Wu — HCI researcher designing AR that helps people explore places.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 64'%3E%3Cpath d='M29 6c13 0 22 10 22 24v26l-6-4-5 4-5-4-6 4-5-4-5 4-6-4V30C13 16 16 6 29 6z' fill='%23fff' stroke='%233D2E4F' stroke-width='3'/%3E%3Ccircle cx='22' cy='28' r='3' fill='%233D2E4F'/%3E%3Ccircle cx='36' cy='28' r='3' fill='%233D2E4F'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="nav-wrap">
+  <nav class="nav container">
+    <a href="#top" class="brand"><span class="mini-ghost" data-mood="happy"></span><span data-text="name"></span></a>
+    <div class="nav-links">
+      <a href="#map" class="chip chip-sky"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 15c-1-5 4-10 9-11 5 0 8 3 7 7-1 5-6 9-11 8-3 0-4-2-5-4z" fill="#9BE3C4" stroke="#3D2E4F" stroke-width="2"/><circle cx="11" cy="11" r="2" fill="#FF5C93"/></svg>Map</a>
+      <a href="#projects" class="plain">Projects</a>
+      <a href="#research" class="plain">Research</a>
+      <a href="#about" class="plain">About</a>
+      <a href="#about" class="chip chip-butter" id="nav-cv">CV ✦</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top" class="container">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badge" data-text="badge"></div>
+      <h1><span data-text="headlineStart"></span> <mark data-text="headlineHighlight"></mark> ✿</h1>
+      <p class="lead" data-text="intro"></p>
+      <div class="modes">
+        <p class="modes-label">Three ways to look around, borrowed from my studies:</p>
+        <div class="mode-buttons" role="group" aria-label="How to explore the map">
+          <button class="pill" data-mode="guide" aria-pressed="true">Guide me ♪</button>
+          <button class="pill" data-mode="quest" aria-pressed="false">Give me a quest ✦</button>
+          <button class="pill" data-mode="explore" aria-pressed="false">Let me explore</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-map">
+      <div id="map" class="map" aria-label="Island map of projects">
+        <div class="world" id="world">
+          <svg class="island" aria-hidden="true" viewBox="0 0 560 480" preserveAspectRatio="none">
+            <g class="waves" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M30 60 q12 -8 24 0 t24 0"/><path d="M470 420 q12 -8 24 0 t24 0"/><path d="M40 440 q12 -8 24 0 t24 0"/><path d="M500 300 q10 -7 20 0 t20 0"/></g>
+            <path d="M60 330 C 40 240, 120 170, 200 120 C 270 70, 380 60, 470 80 C 530 95, 530 170, 490 220 C 450 270, 470 330, 400 370 C 320 420, 200 420, 130 400 C 80 385, 70 360, 60 330 Z" fill="#FFE9A8" stroke="#3D2E4F" stroke-width="2.5"/>
+            <path d="M78 326 C 62 250, 132 186, 206 138 C 272 94, 376 84, 462 100 C 510 112, 508 170, 474 212 C 438 258, 452 318, 392 352 C 318 396, 208 396, 142 380 C 100 368, 88 350, 78 326 Z" fill="#9BE3C4"/>
+            <ellipse cx="300" cy="200" rx="70" ry="38" fill="#7FD3AE"/><ellipse cx="190" cy="300" rx="60" ry="30" fill="#7FD3AE"/><ellipse cx="250" cy="150" rx="40" ry="22" fill="#6CC79F"/>
+            <g fill="#5FBF92" stroke="#3D2E4F" stroke-width="2"><circle cx="150" cy="220" r="12"/><circle cx="170" cy="232" r="9"/><circle cx="410" cy="300" r="12"/><circle cx="392" cy="312" r="9"/><circle cx="300" cy="330" r="10"/></g>
+            <g fill="#fff" stroke="#3D2E4F" stroke-width="2"><path d="M380 40 a16 16 0 0 1 30 -6 a14 14 0 0 1 22 14 h-52 z"/><path d="M60 140 a12 12 0 0 1 22 -4 a10 10 0 0 1 16 10 h-38 z"/></g>
+            <path id="route" class="route" fill="none" stroke="#FF5C93" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+          </svg>
+          <div id="pins"></div>
+        </div>
+
+        <div class="mode-tag" id="mode-tag">Guided tour ♪</div>
+        <div class="explore-note" id="explore-note" hidden>No route today. Tap any pin and wander!</div>
+
+        <div class="postcard-wrap" id="postcard" hidden>
+          <div class="postcard" id="postcard-inner" role="dialog" aria-modal="false" aria-labelledby="pc-title">
+            <div class="face front">
+              <div class="pc-media dots" id="pc-media"><span class="stamp" id="pc-stamp"></span></div>
+              <div class="pc-body">
+                <h3 class="pc-title" id="pc-title"></h3>
+                <div class="pc-actions">
+                  <button class="small-pill butter" data-act="flip">Flip it over ↻</button>
+                  <button class="small-pill round" data-act="close" aria-label="Close postcard">✕</button>
+                </div>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pc-kicker" id="pc-kicker"></div>
+              <div class="pc-title" id="pc-title-back"></div>
+              <p class="pc-blurb" id="pc-blurb"></p>
+              <a class="pc-more" id="pc-more" href="#projects">More about this project ↓</a>
+              <div class="pc-actions">
+                <button class="small-pill butter" data-act="flip">Flip back ↻</button>
+                <button class="small-pill round" data-act="close" aria-label="Close postcard">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ghost" id="ghost" data-state="guide">
+        <span class="ghost-body bob" id="ghost-body"></span>
+        <div class="bubble" id="bubble" aria-live="polite">
+          <p id="bubble-text"></p>
+          <button class="small-pill pink" id="bubble-go">Take me there ♪</button>
+        </div>
+      </div>
+
+      <div class="passport card">
+        <div>
+          <div class="passport-title">My passport</div>
+          <div class="passport-note" id="stamp-note"></div>
+        </div>
+        <div class="stamps" id="stamps"></div>
+        <a class="unlock" id="unlock" href="#about" hidden>All stamps! Here's my CV as a thank-you ✦ <span>↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-head">
+      <div class="head-with-ghost">
+        <h2>Places I've been building</h2>
+        <div class="cameo"><span class="mini-ghost bob" data-mood="wave" data-size="48"></span><span class="tiny-bubble">Psst, 01 is my favourite</span></div>
+      </div>
+      <div class="section-note">Selected work</div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="research" class="section">
+    <h2>Field notes ✎</h2>
+    <div class="peek-wrap">
+      <span class="peek-ghost mini-ghost bob" data-mood="happy" data-size="58"></span>
+      <span class="tiny-bubble peek-bubble">Peeking at the papers…</span>
+      <div class="card papers" id="papers"></div>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="about-me">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar">[YOUR<br>PHOTO]</div>
+        <span class="avatar-ghost mini-ghost" data-mood="wave" data-size="46"></span>
+      </div>
+      <div>
+        <h2>Hello again!</h2>
+        <p class="lead" data-text="about"></p>
+      </div>
+    </div>
+    <div class="contact" id="contact"></div>
+  </section>
+</main>
+
+<footer class="container footer">
+  <span class="foot-left"><span class="mini-ghost" data-mood="sleep" data-size="30"></span>Made with care by <span data-text="name"></span> ✿ <span class="soft">(the guide is asleep, goodnight)</span></span>
+  <span data-text="location"></span>
+</footer>
+
+<a href="#map" class="float-home" aria-label="Back to the island map"><span class="mini-ghost" data-mood="wave" data-size="36"></span><span class="float-text">Lost? Back to the island</span></a>
+
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
